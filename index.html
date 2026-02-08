@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <meta name="description" content="A romantic Valentine's Day invitation with interactive features">
+    <meta name="keywords" content="Valentine, love, invitation, romantic, interactive">
+    <meta property="og:title" content="Will You Be My Valentine? ❤️">
+    <meta property="og:description" content="A special Valentine's Day invitation just for you">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="body"></div>
+            </div>
+            
+            <div class="card-content">
+                <div class="card-header">
+                    <h1 class="title">Will You Be My Valentine? <span class="heart-icon">❤️</span></h1>
+                    <div class="subtitle">A Special Invitation Just For You</div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="message-container">
+                        <p class="message-text">
+                            My Love love,<br><br>
+                            On this day dedicated to love, I wanted to create a special moment just for us. 
+                            The thought of spending Valentine's Day with you fills my heart with joy and excitement.
+                        </p>
+                        
+                        <div class="invitation-details">
+                            <div class="detail-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Date: February 14th</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Time: Anytime you're free</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Activity: A surprise I've planned just for you</span>
+                            </div>
+                        </div>
+                        
+                        <p class="message-text">
+                            So what do you say? Will you make me the happiest person and be my Valentine?
+                        </p>
+                        
+                        <div class="signature">With all my love,<br>Kyle Mathew</div>
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn btn-yes" id="yesBtn">
+                            <span class="btn-text">Yes, Absolutely!</span>
+                            <i class="fas fa-heart btn-icon"></i>
+                        </button>
+                        
+                        <button class="btn btn-no" id="noBtn">
+                            <span class="btn-text">No</span>
+                            <i class="fas fa-times btn-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="celebration-container" id="celebrationContainer">
+            <div class="celebration-content">
+                <h2 class="celebration-title">You've Made Me So Happy! <i class="fas fa-heart"></i></h2>
+                <p class="celebration-message">
+                    I can't wait to celebrate this special day with you! 
+                    Get ready for a Valentine's surprise you'll never forget.
+                </p>
+                <div class="celebration-hearts" id="celebrationHearts"></div>
+                <button class="btn btn-restart" id="restartBtn">Send Another Invitation</button>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p class="footer-quote">
+                "Love is not about how many days, months, or years you have been together. 
+                Love is about how much you love each other every single day."
+            </p>
+            <div class="share-container">
+                <button class="share-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Share this Invitation
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

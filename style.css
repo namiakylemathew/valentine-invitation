@@ -1,0 +1,524 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 105, 180, 0.7);
+    transform: rotate(45deg);
+    opacity: 0;
+    animation: float 15s infinite linear;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 105, 180, 0.7);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    top: 0;
+    left: -10px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    z-index: 2;
+    position: relative;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #fff5f5);
+    border-radius: 25px;
+    box-shadow: 
+        0 15px 35px rgba(255, 20, 147, 0.3),
+        0 5px 15px rgba(255, 20, 147, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    border: 2px solid rgba(255, 182, 193, 0.5);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+        0 20px 40px rgba(255, 20, 147, 0.4),
+        0 10px 20px rgba(255, 20, 147, 0.3),
+        inset 0 0 25px rgba(255, 255, 255, 0.9);
+}
+
+.envelope {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    width: 80px;
+    height: 60px;
+    z-index: 1;
+}
+
+.envelope .body {
+    width: 100%;
+    height: 100%;
+    background-color: #ff6b8b;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 70%);
+}
+
+.envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ff4d6d;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+    transform-origin: top;
+    animation: flap 3s infinite alternate;
+}
+
+@keyframes flap {
+    0%, 100% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-20deg); }
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #ffb6c1;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #d63384;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.heart-icon {
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #ff6b8b;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.message-container {
+    background-color: rgba(255, 245, 245, 0.8);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 0 10px rgba(255, 182, 193, 0.3);
+}
+
+.message-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.invitation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #d63384;
+}
+
+.detail-item i {
+    margin-right: 15px;
+    font-size: 1.3rem;
+    width: 30px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #ff4d6d;
+    text-align: right;
+    margin-top: 25px;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(5px);
+}
+
+.btn-text {
+    margin-right: 10px;
+    z-index: 2;
+}
+
+.btn-icon {
+    z-index: 2;
+}
+
+.btn-yes {
+    background: linear-gradient(to right, #ff6b8b, #ff4d6d);
+    color: white;
+}
+
+.btn-yes:hover {
+    background: linear-gradient(to right, #ff4d6d, #ff3366);
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+    transform: translateY(-5px);
+}
+
+.btn-yes:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s;
+}
+
+.btn-yes:hover:before {
+    left: 100%;
+}
+
+.btn-no {
+    background: linear-gradient(to right, #a0a0a0, #808080);
+    color: white;
+}
+
+.btn-no:hover {
+    background: linear-gradient(to right, #808080, #606060);
+    box-shadow: 0 10px 25px rgba(128, 128, 128, 0.4);
+    transform: translateY(-5px);
+}
+
+.celebration-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.celebration-content {
+    background: linear-gradient(145deg, #ffffff, #fff5f5);
+    border-radius: 25px;
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    animation: popIn 0.8s ease;
+    position: relative;
+    overflow: visible;
+    z-index: 1001;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.celebration-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #ff3366;
+    margin-bottom: 20px;
+}
+
+.celebration-message {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.celebration-hearts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.celebration-heart {
+    width: 40px;
+    height: 40px;
+    background-color: #ff6b8b;
+    transform: rotate(45deg);
+    animation: pulse 1.5s infinite;
+    position: absolute;
+    z-index: 1002;
+}
+
+.celebration-heart:before,
+.celebration-heart:after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    background-color: #ff6b8b;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.celebration-heart:before {
+    top: -20px;
+    left: 0;
+}
+
+.celebration-heart:after {
+    top: 0;
+    left: -20px;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.2); }
+}
+
+.btn-restart {
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    margin: 0 auto;
+}
+
+.btn-restart:hover {
+    background: linear-gradient(to right, #2E7D32, #1B5E20);
+    transform: translateY(-5px);
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 105, 180, 0.2);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.footer-quote {
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.share-container {
+    margin-top: 20px;
+}
+
+.share-btn {
+    background: linear-gradient(to right, #4a6fa5, #3a5980);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.share-btn:hover {
+    background: linear-gradient(to right, #3a5980, #2a4460);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.share-btn i {
+    font-size: 1.2rem;
+}
+
+.ring-heart {
+    animation: heartbeat-ring 1.5s infinite;
+    position: absolute;
+    z-index: 1000;
+}
+
+@keyframes heartbeat-ring {
+    0%, 100% { 
+        transform: rotate(45deg) scale(1); 
+        opacity: 0.7; 
+    }
+    50% { 
+        transform: rotate(45deg) scale(1.2); 
+        opacity: 1; 
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        padding: 25px;
+    }
+    
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        min-width: 250px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .celebration-content {
+        padding: 30px;
+    }
+    
+    .celebration-title {
+        font-size: 2.2rem;
+    }
+    
+    .envelope {
+        right: 15px;
+        width: 60px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .message-container {
+        padding: 15px;
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        min-width: 200px;
+    }
+    
+    .celebration-content {
+        padding: 20px 15px;
+    }
+    
+    .celebration-title {
+        font-size: 1.8rem;
+    }
+    
+    .celebration-message {
+        font-size: 1rem;
+    }
+    
+    .footer {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}
